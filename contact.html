@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Booking | Aria Vance</title>
+  <meta name="description" content="Get in touch with Aria Vance for film score directions, concert tours, and festival DJ bookings. Download press kit and check booking availability.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Specific Contact Page Styles */
+    .contact-hero {
+      padding: 10rem 0 3rem 0;
+      text-align: center;
+      position: relative;
+    }
+    .contact-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .contact-hero p {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Grid Layout */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr;
+      gap: 4rem;
+      margin-bottom: 8rem;
+    }
+
+    @media (max-width: 992px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+    }
+
+    /* Booking Form Styles */
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-group-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      padding: 1rem;
+      color: white;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .form-select option {
+      background: var(--bg-secondary);
+      color: white;
+    }
+
+    .form-textarea {
+      height: 150px;
+      resize: vertical;
+    }
+
+    /* Sidebar info */
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--glass-glow);
+    }
+
+    .contact-card-title {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--accent-pink);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card a {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .contact-card a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .press-kit-btn {
+      width: 100%;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blobs -->
+  <div class="glow-blob blob-violet" style="top: 15%; right: -200px;"></div>
+  <div class="glow-blob blob-cyan" style="bottom: 15%; left: -200px;"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">ARIA <span>VANCE</span></a>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="music.html" class="nav-link">Music</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="contact.html" class="btn btn-primary nav-btn">Book DJ/Director</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Contact Hero -->
+  <section class="contact-hero animate-on-scroll">
+    <div class="container">
+      <h1>Let's Create Together</h1>
+      <p>Interested in collaborating on a score, scheduling a DJ festival set, or discussing custom recording projects? Submit details below.</p>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <section class="section" style="padding-top: 1rem;">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Left Side: Interactive Glass Booking Form -->
+        <div class="glass-card animate-on-scroll">
+          <form class="booking-form" id="contact-booking-form">
+            
+            <div class="form-group-row">
+              <div>
+                <label class="form-label" for="contact-name">Full Name</label>
+                <input type="text" class="form-input" id="contact-name" placeholder="John Doe" required>
+              </div>
+              <div>
+                <label class="form-label" for="contact-email">Email Address</label>
+                <input type="email" class="form-input" id="contact-email" placeholder="john@company.com" required>
+              </div>
+            </div>
+
+            <div class="form-group-row">
+              <div>
+                <label class="form-label" for="contact-type">Inquiry Type</label>
+                <select class="form-select" id="contact-type" required>
+                  <option value="" disabled selected>Select option</option>
+                  <option value="score">Film Score & Composition</option>
+                  <option value="singer">Vocalist Recording Gig</option>
+                  <option value="dj">DJ Live Festival Booking</option>
+                  <option value="collab">Creative Collaboration</option>
+                  <option value="general">General Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="contact-date">Proposed Date (Optional)</label>
+                <input type="date" class="form-input" id="contact-date">
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="contact-message">Project Details</label>
+              <textarea class="form-textarea" id="contact-message" placeholder="Provide background about your project requirements, venue, timelines, or budget..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="align-self: flex-start; padding: 1rem 3rem;">Submit Booking Inquiry &rarr;</button>
+
+          </form>
+        </div>
+
+        <!-- Right Side: Contact Details & Media Kit -->
+        <div class="contact-info-list animate-on-scroll delay-200">
+          
+          <div class="contact-card">
+            <h3 class="contact-card-title">Management</h3>
+            <p>For large venue bookings, syndications, and film score contracts:</p>
+            <p>Agent: <strong>Vanguard Agency Group</strong></p>
+            <p>Email: <a href="mailto:management@ariavance.com">management@ariavance.com</a></p>
+            <p>Phone: <a href="tel:+15550199">+1 (555) 0199</a></p>
+          </div>
+
+          <div class="contact-card">
+            <h3 class="contact-card-title">Press & Media</h3>
+            <p>For review requests, interviews, and promotional features:</p>
+            <p>Email: <a href="mailto:press@ariavance.com">press@ariavance.com</a></p>
+            <button class="btn btn-secondary press-kit-btn" id="btn-presskit">Download Press Kit (ZIP)</button>
+          </div>
+
+          <div class="contact-card" style="background: linear-gradient(135deg, rgba(236,72,153,0.05) 0%, rgba(139,92,246,0.05) 100%);">
+            <h3 class="contact-card-title" style="color: var(--accent-cyan);">Direct Connect</h3>
+            <p>Direct message responses for urgent custom project discussions usually occur within 48 hours.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo">ARIA <span>VANCE</span></a>
+          <p>Cinematic composing, versatile singing performances, and energy-inducing club DJ acts merged into a single unique creative vision.</p>
+          <div class="social-links">
+            <a href="#" class="btn-icon">YT</a>
+            <a href="#" class="btn-icon">SC</a>
+            <a href="#" class="btn-icon">IG</a>
+            <a href="#" class="btn-icon">SP</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Aria</a></li>
+            <li><a href="music.html">Music Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Booking Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4 class="footer-title">Newsletter</h4>
+          <p>Get exclusive early updates on new scores, EDM releases, and concert tours.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aria Vance. All Rights Reserved. Designed with premium soundscapes.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-booking-form');
+      const pressKitBtn = document.getElementById('btn-presskit');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const select = document.getElementById('contact-type');
+          const typeLabel = select.options[select.selectedIndex].text;
+          
+          if (name && email) {
+            // Simulated validation popup
+            showNotification(`Thank you, ${name}! Your inquiry for "${typeLabel}" has been sent. Our team will contact you at ${email} shortly.`);
+            form.reset();
+          }
+        });
+      }
+
+      if (pressKitBtn) {
+        pressKitBtn.addEventListener('click', () => {
+          showNotification("Press kit download started successfully (aria_vance_presskit_2026.zip)");
+        });
+      }
+    });
+  </script>
+</body>
+</html>

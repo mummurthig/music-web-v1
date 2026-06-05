@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discography & Audio Player | Aria Vance</title>
+  <meta name="description" content="Listen to Aria Vance's music portfolio. Features film scores, vocal tracks, and live DJ sets with our interactive glassmorphic audio player.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Specific Music Player Page Styles */
+    .music-hero {
+      padding: 10rem 0 3rem 0;
+      text-align: center;
+      position: relative;
+    }
+    .music-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .music-hero p {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Player Container */
+    .player-section {
+      padding: 2rem 0 8rem 0;
+    }
+    
+    .player-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 992px) {
+      .player-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    /* Left Console: Custom Audio Player */
+    .audio-player-card {
+      background: linear-gradient(135deg, rgba(23, 21, 43, 0.8) 0%, rgba(15, 14, 29, 0.9) 100%);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+      position: sticky;
+      top: 100px;
+    }
+
+    .player-album-art-wrap {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 2rem auto;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-cyan) 100%);
+      box-shadow: 0 10px 30px var(--accent-violet-glow);
+      position: relative;
+    }
+
+    .player-album-art {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: rotateArt 20s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .player-album-art.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes rotateArt {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Visualizer Bars simulation */
+    .visualizer-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px;
+      height: 40px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .visualizer-bar {
+      width: 4px;
+      height: 5px;
+      background: var(--accent-cyan);
+      border-radius: 2px;
+      transition: height 0.1s ease;
+    }
+    
+    .visualizer-bar.playing {
+      animation: bounceBar 1.2s ease-in-out infinite alternate;
+    }
+
+    /* Dynamic visualizer animation offsets */
+    .visualizer-bar:nth-child(2) { animation-delay: 0.1s; background: var(--accent-violet); }
+    .visualizer-bar:nth-child(3) { animation-delay: 0.25s; }
+    .visualizer-bar:nth-child(4) { animation-delay: 0.05s; background: var(--accent-pink); }
+    .visualizer-bar:nth-child(5) { animation-delay: 0.4s; }
+    .visualizer-bar:nth-child(6) { animation-delay: 0.15s; background: var(--accent-violet); }
+    .visualizer-bar:nth-child(7) { animation-delay: 0.3s; }
+    .visualizer-bar:nth-child(8) { animation-delay: 0.2s; background: var(--accent-pink); }
+
+    @keyframes bounceBar {
+      0% { height: 5px; }
+      100% { height: 38px; }
+    }
+
+    .player-track-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-track-artist {
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    /* Audio Seek Bar */
+    .progress-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-violet) 0%, var(--accent-pink) 100%);
+      width: 0%;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .progress-time {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Player Controls */
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-play-pause {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-pink) 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px var(--accent-pink-glow);
+      transition: all var(--transition-fast);
+    }
+    .btn-play-pause:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 25px rgba(236,72,153,0.6);
+    }
+
+    .btn-control-prev,
+    .btn-control-next,
+    .btn-control-loop,
+    .btn-control-shuffle {
+      font-size: 1.1rem;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .btn-control-prev:hover,
+    .btn-control-next:hover {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.05);
+    }
+    
+    .btn-control-loop.active,
+    .btn-control-shuffle.active {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 8px var(--accent-cyan-glow);
+    }
+
+    /* Volume controls */
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+    }
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      cursor: pointer;
+    }
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .volume-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.3);
+    }
+
+    /* Right Console: Track List & Categories */
+    .music-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 1rem;
+    }
+
+    .music-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      transition: all var(--transition-fast);
+      position: relative;
+    }
+
+    .music-tab.active {
+      color: var(--accent-cyan);
+    }
+
+    .music-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -17px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent-cyan);
+    }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .track-item:hover, .track-item.active {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(139, 92, 246, 0.3);
+      transform: translateX(5px);
+    }
+
+    .track-num {
+      width: 30px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .track-item.active .track-num {
+      color: var(--accent-cyan);
+    }
+
+    .track-info {
+      flex: 1;
+    }
+
+    .track-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .track-category {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .track-duration {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-left: 2rem;
+    }
+
+    .track-play-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      margin-left: 1.5rem;
+      transition: all var(--transition-fast);
+    }
+
+    .track-item:hover .track-play-btn,
+    .track-item.active .track-play-btn {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: white;
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blobs -->
+  <div class="glow-blob blob-violet" style="top: 10%; right: -200px;"></div>
+  <div class="glow-blob blob-cyan" style="bottom: 10%; left: -200px;"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">ARIA <span>VANCE</span></a>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="music.html" class="nav-link">Music</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="contact.html" class="btn btn-primary nav-btn">Book DJ/Director</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Music Hero -->
+  <section class="music-hero animate-on-scroll">
+    <div class="container">
+      <h1>The Sound Library</h1>
+      <p>Dive into my diverse auditory collection. Navigate between heavy synth beats, cinematic themes, or melodic house edits using the audio command console below.</p>
+    </div>
+  </section>
+
+  <!-- Player and List Section -->
+  <section class="player-section">
+    <div class="container">
+      <div class="player-grid">
+        
+        <!-- Left Side: Interactive Glass Audio Console -->
+        <div class="audio-player-card animate-on-scroll">
+          <div class="player-album-art-wrap">
+            <img src="assets/album_art.png" alt="Current Album Artwork" class="player-album-art" id="player-art">
+          </div>
+          
+          <!-- Waveform Equalizer Mock -->
+          <div class="visualizer-container" id="visualizer">
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+            <div class="visualizer-bar"></div>
+          </div>
+          
+          <h2 class="player-track-title" id="player-title">Neon Eclipse</h2>
+          <div class="player-track-artist" id="player-artist">Aria Vance</div>
+          
+          <!-- Seek bar -->
+          <div class="progress-container">
+            <div class="progress-bar-wrap" id="progress-wrap">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-time">
+              <span id="time-current">0:00</span>
+              <span id="time-duration">3:45</span>
+            </div>
+          </div>
+          
+          <!-- Controls -->
+          <div class="player-controls">
+            <button class="btn-control-shuffle" id="btn-shuffle" title="Shuffle">🔀</button>
+            <button class="btn-control-prev" id="btn-prev" title="Previous">⏮</button>
+            <button class="btn-play-pause" id="btn-play" title="Play">▶</button>
+            <button class="btn-control-next" id="btn-next" title="Next">⏭</button>
+            <button class="btn-control-loop" id="btn-loop" title="Repeat Track">🔁</button>
+          </div>
+          
+          <!-- Volume slider -->
+          <div class="volume-wrap">
+            <span>🔈</span>
+            <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.05" value="0.8">
+            <span>🔊</span>
+          </div>
+        </div>
+
+        <!-- Right Side: Categorized Playlist Controller -->
+        <div class="animate-on-scroll delay-200">
+          <div class="music-tabs">
+            <button class="music-tab active" data-category="all">All Tracks</button>
+            <button class="music-tab" data-category="score">Film Scores</button>
+            <button class="music-tab" data-category="singer">Vocal Performer</button>
+            <button class="music-tab" data-category="dj">DJ & Remixes</button>
+          </div>
+          
+          <div class="track-list" id="track-list-container">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo">ARIA <span>VANCE</span></a>
+          <p>Cinematic composing, versatile singing performances, and energy-inducing club DJ acts merged into a single unique creative vision.</p>
+          <div class="social-links">
+            <a href="#" class="btn-icon">YT</a>
+            <a href="#" class="btn-icon">SC</a>
+            <a href="#" class="btn-icon">IG</a>
+            <a href="#" class="btn-icon">SP</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Aria</a></li>
+            <li><a href="music.html">Music Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Booking Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4 class="footer-title">Newsletter</h4>
+          <p>Get exclusive early updates on new scores, EDM releases, and concert tours.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aria Vance. All Rights Reserved. Designed with premium soundscapes.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- HTML5 Audio Element (hidden) -->
+  <audio id="main-audio-element"></audio>
+
+  <script src="js/main.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>

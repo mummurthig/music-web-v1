@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Aria Vance</title>
+  <meta name="description" content="Explore Aria Vance's visual portfolio. Dynamic photo and video gallery from concerts, recording studio sessions, and live DJ sets.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Specific Gallery Page Styles */
+    .gallery-hero {
+      padding: 10rem 0 3rem 0;
+      text-align: center;
+      position: relative;
+    }
+    .gallery-hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .gallery-hero p {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Filter Tabs */
+    .filter-wrap {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      backdrop-filter: var(--glass-blur);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent-violet);
+      border-color: var(--accent-violet);
+      color: white;
+      box-shadow: 0 4px 15px var(--accent-violet-glow);
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 8rem;
+    }
+
+    @media (max-width: 992px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-glow);
+      cursor: pointer;
+      display: block; /* For filtering visibility */
+      transition: transform var(--transition-medium), opacity var(--transition-medium);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-medium);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Glass overlay details on hover */
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(8, 7, 16, 0) 40%, rgba(8, 7, 16, 0.9) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      box-sizing: border-box;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-item-category {
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .video-play-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: rgba(8, 7, 16, 0.7);
+      border: 2px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      opacity: 0.85;
+      transition: all var(--transition-fast);
+    }
+    .gallery-item:hover .video-play-indicator {
+      background: var(--accent-pink);
+      border-color: var(--accent-pink);
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 0 15px var(--accent-pink-glow);
+    }
+
+    /* Custom Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(4, 3, 10, 0.95);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .lightbox.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content-wrap {
+      position: relative;
+      max-width: 90%;
+      max-height: 80%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+      object-fit: contain;
+    }
+
+    .lightbox-iframe {
+      width: 800px;
+      height: 450px;
+      max-width: 100%;
+      max-height: 70vh;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    }
+
+    @media (max-width: 768px) {
+      .lightbox-iframe {
+        width: 100%;
+        aspect-ratio: 16/9;
+        height: auto;
+      }
+    }
+
+    .lightbox-caption {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: white;
+      max-width: 600px;
+    }
+
+    .lightbox-caption h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .lightbox-caption p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Lightbox controls */
+    .lightbox-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 2.5rem;
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+    .lightbox-close:hover {
+      color: var(--accent-pink);
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all var(--transition-fast);
+    }
+    .lightbox-btn:hover {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+    }
+    .lightbox-prev { left: -70px; }
+    .lightbox-next { right: -70px; }
+
+    @media (max-width: 1050px) {
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
+      .lightbox-close { right: 10px; top: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blobs -->
+  <div class="glow-blob blob-violet" style="top: 25%; left: -200px;"></div>
+  <div class="glow-blob blob-pink" style="bottom: 25%; right: -200px;"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">ARIA <span>VANCE</span></a>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="music.html" class="nav-link">Music</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="contact.html" class="btn btn-primary nav-btn">Book DJ/Director</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Gallery Hero -->
+  <section class="gallery-hero animate-on-scroll">
+    <div class="container">
+      <h1>The Visual Chronicles</h1>
+      <p>A visual gallery highlighting studio mixing console sessions, live concert performances, tour atmospheres, and major release cover concepts.</p>
+    </div>
+  </section>
+
+  <!-- Filter & Grid -->
+  <section class="section" style="padding-top: 1rem;">
+    <div class="container">
+      
+      <!-- Filters -->
+      <div class="filter-wrap animate-on-scroll">
+        <button class="filter-btn active" data-filter="all">All Media</button>
+        <button class="filter-btn" data-filter="concert">Live Concerts</button>
+        <button class="filter-btn" data-filter="studio">Recording Studio</button>
+        <button class="filter-btn" data-filter="dj">DJ Shows</button>
+        <button class="filter-btn" data-filter="video">Video Clips</button>
+      </div>
+
+      <!-- Grid container -->
+      <div class="gallery-grid animate-on-scroll delay-200" id="gallery-grid">
+        <!-- Dynamically rendered via JS -->
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Lightbox Modal Overlay -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content-wrap">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">&times;</button>
+      <button class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous Media">&#10094;</button>
+      <button class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next Media">&#10095;</button>
+      
+      <!-- Target media container -->
+      <div id="lightbox-media-container">
+        <!-- JS replaces this with image or iframe video -->
+      </div>
+      
+      <div class="lightbox-caption">
+        <h3 id="lightbox-title">Media Title</h3>
+        <p id="lightbox-desc">Media Description and Location Details</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo">ARIA <span>VANCE</span></a>
+          <p>Cinematic composing, versatile singing performances, and energy-inducing club DJ acts merged into a single unique creative vision.</p>
+          <div class="social-links">
+            <a href="#" class="btn-icon">YT</a>
+            <a href="#" class="btn-icon">SC</a>
+            <a href="#" class="btn-icon">IG</a>
+            <a href="#" class="btn-icon">SP</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Aria</a></li>
+            <li><a href="music.html">Music Library</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Booking Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4 class="footer-title">Newsletter</h4>
+          <p>Get exclusive early updates on new scores, EDM releases, and concert tours.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aria Vance. All Rights Reserved. Designed with premium soundscapes.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aria Vance | Music Director, Singer & DJ</title>
+  <meta name="description" content="Official website of Aria Vance - Award-winning Music Director, cinematic Singer, and high-energy DJ. Listen to tracks, check tour dates, and book live performances.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Specific Home Styles */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 8rem;
+      overflow: hidden;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 700px;
+    }
+    .hero-sub {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 2rem;
+      letter-spacing: -0.03em;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-img-container {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img-container::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--bg-primary) 0%, rgba(8, 7, 16, 0.4) 40%, rgba(8, 7, 16, 0) 100%);
+      z-index: 2;
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+    }
+    
+    @media (max-width: 992px) {
+      .hero-img-container {
+        width: 100%;
+        opacity: 0.35;
+      }
+      .hero-img-container::before {
+        background: radial-gradient(circle, rgba(8,7,16,0) 0%, var(--bg-primary) 80%);
+      }
+      .hero-content {
+        max-width: 100%;
+        text-align: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-title {
+        font-size: 3.5rem;
+      }
+    }
+
+    /* Roles Section */
+    .role-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    .role-title {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .role-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .role-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .role-link:hover {
+      color: var(--accent-pink);
+    }
+
+    /* Feature Banner */
+    .feature-banner {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    .feature-banner-content {
+      flex: 1.2;
+    }
+    .feature-banner-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .feature-banner-desc {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    .feature-banner-player {
+      flex: 0.8;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .album-thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .player-mini-info {
+      flex: 1;
+    }
+    .player-mini-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .player-mini-artist {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .player-mini-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (max-width: 992px) {
+      .feature-banner {
+        flex-direction: column;
+        padding: 2.5rem;
+      }
+      .feature-banner-player {
+        width: 100%;
+      }
+    }
+
+    /* Shows Timeline */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent-violet) 0%, var(--accent-pink) 50%, var(--accent-cyan) 100%);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+      padding-right: 3rem;
+    }
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      padding-left: 3rem;
+    }
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan-glow);
+      position: absolute;
+      top: 2.5rem;
+      z-index: 10;
+    }
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -8px;
+    }
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -8px;
+    }
+    .timeline-date {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .timeline-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--glass-glow);
+    }
+    .timeline-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .timeline-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 20px;
+      }
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        text-align: left !important;
+        padding-left: 3rem !important;
+        padding-right: 0 !important;
+      }
+      .timeline-dot {
+        left: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blobs -->
+  <div class="glow-blob blob-violet"></div>
+  <div class="glow-blob blob-pink"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">ARIA <span>VANCE</span></a>
+      <button class="hamburger" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="music.html" class="nav-link">Music</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="contact.html" class="btn btn-primary nav-btn">Book DJ/Director</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-img-container">
+      <img src="assets/hero_dj.png" alt="Aria Vance Mixing DJ tracks" class="hero-img">
+    </div>
+    <div class="container">
+      <div class="hero-content animate-on-scroll">
+        <div class="hero-sub">Creative Soundscape Architect</div>
+        <h1 class="hero-title">Beats that Move.<br>Scores that <span>Inspire.</span></h1>
+        <p class="hero-desc">Experience a sensory journey crafted by Aria Vance, a versatile Music Director, Singer, and live performer who bridges the gap between orchestral film scoring and club-shaking DJ sets.</p>
+        <div class="hero-buttons">
+          <a href="music.html" class="btn btn-primary">Listen to Tracks</a>
+          <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles Grid Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll"><span>The Artistry</span>What I Do</h2>
+      
+      <div class="grid grid-3">
+        <!-- Card 1: Music Director -->
+        <div class="glass-card tilt-card animate-on-scroll delay-100">
+          <div class="role-icon">🎛️</div>
+          <h3 class="role-title">Music Director</h3>
+          <p class="role-desc">Composing cinematic masterpieces and emotional soundtracks for feature films and commercial media. Crafting soundscapes that tell stories.</p>
+          <a href="about.html" class="role-link">Explore studio &rarr;</a>
+        </div>
+
+        <!-- Card 2: Singer/Vocalist -->
+        <div class="glass-card tilt-card animate-on-scroll delay-200">
+          <div class="role-icon">🎙️</div>
+          <h3 class="role-title">Vocal Performer</h3>
+          <p class="role-desc">From soulful indie ballads to high-pitch vocal anthems, delivering versatile vocal performances that captivate listener hearts globally.</p>
+          <a href="music.html" class="role-link">Hear the vocals &rarr;</a>
+        </div>
+
+        <!-- Card 3: DJ & Live Acts -->
+        <div class="glass-card tilt-card animate-on-scroll delay-300">
+          <div class="role-icon">💿</div>
+          <h3 class="role-title">Live DJ & Remixes</h3>
+          <p class="role-desc">Electrifying the crowds with hybrid DJ/Vocal live sets, high-tempo dance cuts, and deep house vibes at major festivals and private events.</p>
+          <a href="gallery.html" class="role-link">View live sets &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Single Section -->
+  <section class="section" style="background: rgba(0,0,0,0.2);">
+    <div class="container">
+      <div class="feature-banner animate-on-scroll">
+        <div class="feature-banner-content">
+          <span style="color: var(--accent-pink); font-weight:700; text-transform: uppercase; font-size: 0.9rem; letter-spacing:0.2em; display:block; margin-bottom: 0.5rem;">New Release</span>
+          <h2 class="feature-banner-title">Neon Eclipse (Radio Edit)</h2>
+          <p class="feature-banner-desc">My latest electronic single is out now. A fusion of deep house beats, warm analog synth chords, and atmospheric vocal lines that defines the sounds of summer clubbing.</p>
+          <a href="music.html" class="btn btn-secondary">Open Full Player</a>
+        </div>
+        <div class="feature-banner-player">
+          <img src="assets/album_art.png" alt="Neon Eclipse Album Cover" class="album-thumb">
+          <div class="player-mini-info">
+            <h4 class="player-mini-title">Neon Eclipse</h4>
+            <p class="player-mini-artist">Aria Vance</p>
+            <div class="player-mini-controls">
+              <!-- Inline simulated controls -->
+              <a href="music.html" class="btn-icon" aria-label="Play Track">▶</a>
+              <span style="font-size:0.8rem; color:var(--text-secondary);">3:45</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour & Gigs Timeline -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll"><span>Calendar</span>Tour & Live Gigs</h2>
+      
+      <div class="timeline">
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">July 18, 2026</div>
+          <div class="timeline-card">
+            <h3>Sound & Vision Arena</h3>
+            <p>DJ Set at Pulsar Music Festival — Munich, DE</p>
+          </div>
+        </div>
+
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot" style="background: var(--accent-pink); box-shadow: 0 0 10px var(--accent-pink-glow);"></div>
+          <div class="timeline-date">August 05, 2026</div>
+          <div class="timeline-card">
+            <h3>Abbey Record Studios</h3>
+            <p>Recording & Composition for "Chasing Shadows" Film OST</p>
+          </div>
+        </div>
+
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">August 22, 2026</div>
+          <div class="timeline-card">
+            <h3>Club Mirage</h3>
+            <p>Vocal Live Session & Deep House Night — Ibiza, ES</p>
+          </div>
+        </div>
+
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-dot" style="background: var(--accent-pink); box-shadow: 0 0 10px var(--accent-pink-glow);"></div>
+          <div class="timeline-date">September 12, 2026</div>
+          <div class="timeline-card">
+            <h3>Metropolitan Symphony Hall</h3>
+            <p>Premiere of Orchestral Symphonic Suite — London, UK</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="padding: 6rem 0; background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.05) 100%);">
+    <div class="container" style="text-align: center;">
+      <div class="glass-card animate-on-scroll" style="max-width: 800px; margin: 0 auto; padding: 4rem 2rem;">
+        <h2 style="font-size: 3rem; margin-bottom: 1.5rem; font-family: var(--font-heading);">Ready to Elevate Your Next Project?</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2.5rem auto;">Whether you are looking for a customized film score, a commanding live vocal act, or a packed dance floor DJ tour, let's create something unforgettable together.</p>
+        <a href="contact.html" class="btn btn-primary">Book Aria Vance</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo">ARIA <span>VANCE</span></a>
+          <p>Cinematic composing, versatile singing performances, and energy-inducing club DJ acts merged into a single unique creative vision.</p>
+          <div class="social-links">
+            <a href="#" class="btn-icon">YT</a>
+            <a href="#" class="btn-icon">SC</a>
+            <a href="#" class="btn-icon">IG</a>
+            <a href="#" class="btn-icon">SP</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Aria</a></li>
+            <li><a href="music.html">Discography</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Booking Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4 class="footer-title">Newsletter</h4>
+          <p>Get exclusive early updates on new scores, EDM releases, and concert tours.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-primary">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aria Vance. All Rights Reserved. Designed with premium soundscapes.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
